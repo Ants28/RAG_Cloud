@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  rag-system:
+    build: .
+    ports:
+      - "9008:9008"
+    volumes:
+      - ./logs:/app/logs  # Only logs, no documents!
+    env_file:
+      - .env
+    environment:
+      - PYTHONUNBUFFERED=1
+      - SKIP_INDEXING=true  # Skip indexing since pre-indexed
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 950M
